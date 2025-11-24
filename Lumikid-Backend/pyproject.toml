@@ -1,0 +1,33 @@
+[project]
+name = "cs46-3-backend"
+version = "3.0.0"
+description = "The working backend for CS46-3 project, available at azure"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "dotenv>=0.9.9",
+    "edge-tts>=7.0.2",
+    "fastapi>=0.115.12",
+    "faster-whisper>=1.1.1",
+    "openai>=1.78.1",
+    "pypdf2>=3.0.1",
+    "python-multipart>=0.0.20",
+    "requests>=2.32.3",
+    "resend>=2.9.0",
+    "stripe>=12.1.0",
+    "supabase>=2.15.1",
+    "uvicorn>=0.34.2",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["auth*", "chat*", "game*", "library*", "subscribtion*"]
+
+[tool.setuptools.package-data]
+"*" = ["templates/*.html"]
+
+[tool.ruff]
+lint.extend-ignore=["F401","E402","E741"]
